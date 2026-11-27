@@ -430,6 +430,44 @@ test_that("pivot_longer_measures combines multiple periods", {
   expect_equal(result$value, c(100, 200))
 })
 
+test_that("pivot_longer_measures drops values_drop rows but keeps suppressed", {
+  data_list <- list(
+    "2024-25" = tibble::tibble(
+      org_code = c("A", "B", "C"),
+      count_recovery = c("50", "*", "NULL")
+    )
+  )
+  pivot_config <- list(
+    measure_cols = "count_recovery",
+    sep = "^(count)_(.+)$",
+    names_to = c("measure_statistic", "measure_name"),
+    values_drop = "NULL"
+  )
+
+  result <- pivot_longer_measures(data_list, pivot_config)
+
+  expect_equal(result$org_code, c("A", "B"))
+  expect_equal(result$value, c("50", "*"))
+})
+
+test_that("pivot_longer_measures keeps all rows without values_drop", {
+  data_list <- list(
+    "2024-25" = tibble::tibble(
+      org_code = c("A", "B"),
+      count_recovery = c("50", "NULL")
+    )
+  )
+  pivot_config <- list(
+    measure_cols = "count_recovery",
+    sep = "^(count)_(.+)$",
+    names_to = c("measure_statistic", "measure_name")
+  )
+
+  result <- pivot_longer_measures(data_list, pivot_config)
+
+  expect_equal(result$value, c("50", "NULL"))
+})
+
 test_that("clean_org_names formats NHS TT provider names", {
   providers <- c(
     "NHS BATH AND NORTH EAST SOMERSET CIC",

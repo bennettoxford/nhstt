@@ -18,6 +18,11 @@ pivot_longer_measures(data_list, pivot_config)
 \item measure_time_sep: Optional character, regex with two capture groups
 (time qualifier and remaining measure name) used to split a leading
 "start"/"end" qualifier off \code{measure_name} into \code{measure_time}
+\item values_drop: Optional character vector, raw values whose rows are
+dropped after pivoting (e.g. "NULL" for a measure that is not published
+for a breakdown). This is an nhstt setting, not a tidyr argument. Use it
+only for markers that mean "not published", not for suppression
+markers such as "*", which stay as NA after conversion to numeric
 }}
 }
 \value{

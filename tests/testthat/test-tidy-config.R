@@ -322,20 +322,93 @@ test_that("tidy_dataset harmonises relabelled values (measures_annual)", {
   )
   raw_list[["2017-18"]]$VariableA[1] <- "Received only LI therapy"
   raw_list[["2017-18"]]$VariableB[1] <- "Mean Wait"
-  raw_list[["2022-23"]]$VariableA[1] <- "Accessing services"
+  raw_list[["2022-23"]]$VariableA[1] <- "First treatment"
   raw_list[["2022-23"]]$VariableB[1] <- "Generalized anxiety disorder"
   result <- tidy_dataset(raw_list, "measures_annual", "annual")
 
   expect_true(all(
-    c("Received only low intensity therapy", "First treatment") %in%
+    c("Received only low intensity therapy", "Accessing services") %in%
       result$variable_a
   ))
   expect_true(all(
     c("Mean wait", "Generalised anxiety disorder") %in% result$variable_b
   ))
   expect_false(any(
-    c("Received only LI therapy", "Accessing services") %in% result$variable_a
+    c("Received only LI therapy", "First treatment") %in% result$variable_a
   ))
+})
+
+test_that("tidy_dataset includes treatment contact counts (measures_annual)", {
+  raw_list <- list(
+    "2025-26" = tibble::tibble(
+      OrgType = "England",
+      OrgCode = "All",
+      OrgName = "All",
+      VariableType = "Total",
+      VariableA = "NULL",
+      VariableB = "NULL",
+      Count_SecondTreatment = "680968",
+      Count_EndedBeforeTreatment = "619989",
+      Count_EndedAfterOneTreatment = "488831"
+    )
+  )
+
+  result <- tidy_dataset(raw_list, "measures_annual", "annual")
+
+  expect_equal(
+    result$value[order(result$measure_name)],
+    c(488831, 619989, 680968)
+  )
+  expect_equal(
+    sort(result$measure_name),
+    c("ended_after_one_treatment", "ended_before_treatment", "second_treatment")
+  )
+})
+
+test_that("tidy_dataset harmonises waiting time measures (measures_annual)", {
+  waiting_time_row <- function(...) {
+    tibble::tibble(
+      OrgType = "England",
+      OrgCode = "All",
+      OrgName = "All",
+      VariableType = "Waiting Time",
+      ...
+    )
+  }
+  raw_list <- list(
+    "2017-18" = waiting_time_row(
+      VariableA = c("First treatment", "First to Second Treatment"),
+      VariableB = c("<6 weeks", "Mean wait"),
+      CountFirstTreatment = c("909143", "NULL"),
+      MeanWaitEnteredTreatment = c("NULL", "37.9"),
+      PercentageFinishedCourseTreatment = c("89.1", "NULL")
+    ),
+    "2024-25" = waiting_time_row(
+      VariableA = c("Accessing services", "First to Second treatment"),
+      VariableB = c("<6 weeks", "Mean wait"),
+      Count_AccessingServices = c("1097827", "NULL"),
+      Mean_WaitAccessingServices = c("NULL", "48.2"),
+      Percentage_Variable_withFCT = c("91.6", "NULL")
+    )
+  )
+
+  result <- tidy_dataset(raw_list, "measures_annual", "annual")
+
+  expected <- tibble::tribble(
+    ~reporting_period , ~variable_a                 , ~measure_statistic , ~measure_name               , ~value    ,
+    "2017-18"         , "Accessing services"        , "count"            , "accessing_services"        ,  909143   ,
+    "2017-18"         , "Accessing services"        , "percentage"       , "finished_course_treatment" ,      89.1 ,
+    "2017-18"         , "First to Second treatment" , "mean"             , "wait_accessing_services"   ,      37.9 ,
+    "2024-25"         , "Accessing services"        , "count"            , "accessing_services"        , 1097827   ,
+    "2024-25"         , "Accessing services"        , "percentage"       , "finished_course_treatment" ,      91.6 ,
+    "2024-25"         , "First to Second treatment" , "mean"             , "wait_accessing_services"   ,      48.2
+  )
+  actual <- result |>
+    dplyr::select(names(expected)) |>
+    dplyr::arrange(reporting_period, variable_a, measure_statistic)
+
+  # "NULL" rows are dropped, so only published values remain
+  expect_equal(actual, expected)
 })
 
 test_that("tidy_dataset converts to long format (measures_annual)", {

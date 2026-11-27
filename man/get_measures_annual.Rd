@@ -27,6 +27,18 @@ Periods from 2012-13 to 2016-17 contain England totals only, with no
 breakdowns. Some measures are not published for these years. 2012-13 was
 the first year of the dataset and only counts referrals received in that
 year, so it is not directly comparable with later years.
+
+A \code{value} of \code{NA} means NHS England suppressed the figure. Measures that
+are not published for a breakdown have no row. For example, recovery is not
+published by waiting time band.
+
+Waiting times are in the "Waiting Time" breakdown. \code{variable_a} is the
+waiting time measure ("Accessing services" or "First to Second treatment"),
+and \code{variable_b} is the band or "Mean wait". The \code{measure_name} gives the
+referrals counted: \code{accessing_services} and \code{wait_accessing_services} for
+referrals with a first treatment in the year, and
+\code{finished_course_treatment} and \code{wait_finished_course_treatment} for
+referrals that finished a course of treatment in the year.
 }
 \examples{
 \dontrun{

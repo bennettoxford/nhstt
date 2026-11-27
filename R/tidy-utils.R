@@ -222,11 +222,16 @@ filter_rows <- function(df, filter_config) {
 #'   - measure_time_sep: Optional character, regex with two capture groups
 #'     (time qualifier and remaining measure name) used to split a leading
 #'     "start"/"end" qualifier off `measure_name` into `measure_time`
+#'   - values_drop: Optional character vector, raw values whose rows are
+#'     dropped after pivoting (e.g. "NULL" for a measure that is not published
+#'     for a breakdown). This is an nhstt setting, not a tidyr argument. Use it
+#'     only for markers that mean "not published", not for suppression
+#'     markers such as "*", which stay as NA after conversion to numeric
 #'
 #' @return Tibble in long format
 #'
 #' @importFrom purrr imap list_rbind
-#' @importFrom dplyr mutate
+#' @importFrom dplyr mutate filter
 #' @importFrom tidyr pivot_longer extract
 #' @importFrom tidyselect any_of
 #'
@@ -236,6 +241,7 @@ pivot_longer_measures <- function(data_list, pivot_config) {
   sep_pattern <- pivot_config$sep
   names_to <- pivot_config$names_to
   measure_time_sep <- pivot_config$measure_time_sep
+  values_drop <- pivot_config$values_drop
 
   result <- data_list |>
     imap(\(df, reporting_period) {
@@ -253,6 +259,10 @@ pivot_longer_measures <- function(data_list, pivot_config) {
       regex = sep_pattern,
       remove = TRUE
     )
+
+  if (length(values_drop) > 0) {
+    result <- filter(result, !.data$value %in% values_drop)
+  }
 
   if (!is.null(measure_time_sep) && "measure_name" %in% names_to) {
     result <- extract_measure_time(result, measure_time_sep)

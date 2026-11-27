@@ -5,10 +5,21 @@ datasets:
   measures_annual:
     clean_column_names: true
 
+    # Harmonise measure columns that changed name but not meaning. Names follow
+    # the NHS England annual dashboard and the monthly measures (M031, M048, M050)
+    rename:
+      count_accessing_services: count_first_treatment
+      mean_wait_accessing_services: mean_wait_entered_treatment
+      # Pairs with count_finished_course_treatment. This is the share of
+      # finished courses in each breakdown category, not a rate
+      percentage_finished_course_treatment: percentage_variable_with_fct
+
     # Harmonise labels that changed wording but not meaning, using the latest label
     recode:
       variable_a:
-        "First treatment": "Accessing services"
+        # "First treatment" is used in 2025-26, but the dashboard, the monthly
+        # measures and the 2025-26 mean wait column all say accessing services
+        "Accessing services": "First treatment"
         "First to Second treatment": "First to Second Treatment"
         "Other mental health care cluster": "Other Mental Health Care Cluster"
         "Other recorded problems": "Other Recorded Problems"
@@ -40,7 +51,8 @@ datasets:
       variable_type:
         - Total
         - Age Group
-        - Consultation Medium
+        # Consultation Medium is left out, as none of the measure_cols are
+        # published for it (only contact duration and appointment counts)
         - Disability Type
         - Ethnic Group
         - BME Group
@@ -79,11 +91,26 @@ datasets:
         - percentage_reliable_recovery
         - count_recovery
         - percentage_recovery
+        - percentage_finished_course_treatment
+        - count_accessing_services
+        - mean_wait_accessing_services
+        - mean_wait_finished_course_treatment
+        - count_second_treatment
+        - count_ended_before_treatment
+        - count_ended_after_one_treatment
 
       sep: "^(count|mean|median|percentage|sum)_(.+)$"
       names_to:
         - measure_statistic
         - measure_name
+
+      # "NULL" means the measure is not published for this breakdown (e.g.
+      # recovery by waiting time band), so the row is dropped. Suppressed
+      # values ("*") are kept and become NA. Lowercase "null" appears once, in
+      # the 2025-26 England Presenting Complaint "Hypochondriacal disorders" row
+      values_drop:
+        - "NULL"
+        - "null"
 
     as_numeric:
       - value

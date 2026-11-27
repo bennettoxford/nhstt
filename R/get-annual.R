@@ -8,6 +8,18 @@
 #' the first year of the dataset and only counts referrals received in that
 #' year, so it is not directly comparable with later years.
 #'
+#' A `value` of `NA` means NHS England suppressed the figure. Measures that
+#' are not published for a breakdown have no row. For example, recovery is not
+#' published by waiting time band.
+#'
+#' Waiting times are in the "Waiting Time" breakdown. `variable_a` is the
+#' waiting time measure ("Accessing services" or "First to Second treatment"),
+#' and `variable_b` is the band or "Mean wait". The `measure_name` gives the
+#' referrals counted: `accessing_services` and `wait_accessing_services` for
+#' referrals with a first treatment in the year, and
+#' `finished_course_treatment` and `wait_finished_course_treatment` for
+#' referrals that finished a course of treatment in the year.
+#'
 #' @param periods Character vector, specifying periods (e.g., "2023-24", "2024-25").
 #' If NULL (default), returns all available annual periods
 #' @param use_cache Logical, specifying whether to use cached data if available. Default TRUE.
