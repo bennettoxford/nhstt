@@ -66,7 +66,7 @@ only has England totals for some key measures.
 | [`get_metadata_monthly()`](https://bennettoxford.github.io/nhstt/reference/get_metadata_monthly.md) | 2026-07 | 2026-07 | 1 | [0.2.0](https://github.com/bennettoxford/nhstt/releases/download/metadata-measures-monthly-v0.2.0/metadata_measures_monthly.parquet) |
 | [`get_metadata_measures_annual()`](https://bennettoxford.github.io/nhstt/reference/get_metadata_measures_annual.md) | 2024-25 | 2025-26 | 2 | [0.2.0](https://github.com/bennettoxford/nhstt/releases/download/metadata-measures-annual-v0.2.0/metadata_measures_annual.parquet) |
 | [`get_metadata_variables_annual()`](https://bennettoxford.github.io/nhstt/reference/get_metadata_variables_annual.md) | 2024-25 | 2025-26 | 2 | [0.2.0](https://github.com/bennettoxford/nhstt/releases/download/metadata-variables-annual-v0.2.0/metadata_variables_annual.parquet) |
-| [`get_metadata_providers()`](https://bennettoxford.github.io/nhstt/reference/get_metadata_providers.md) | current | current | 1 | [0.1.0](https://github.com/bennettoxford/nhstt/releases/download/metadata-providers-v0.1.0/metadata_providers.parquet) |
+| [`get_metadata_providers()`](https://bennettoxford.github.io/nhstt/reference/get_metadata_providers.md) | current | current | 1 | [0.3.0](https://github.com/bennettoxford/nhstt/releases/download/metadata-providers-v0.3.0/metadata_providers.parquet) |
 
 ## For developers
 
