@@ -32,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nhstt</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.9.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -117,30 +117,30 @@
 <section class="level2"><h2 id="treatment-end-codes">Treatment end codes<a class="anchor" aria-label="anchor" href="#treatment-end-codes"></a>
 </h2>
 <p>When a referral ends in the reporting period, NHS TT services record a reason using a standardised treatment end code. These codes group referral outcomes into three categories: (1) referred but not seen, (2) seen but not taken on for a course of treatment, and (3) seen and taken on for a course of treatment. In line with national reporting, a patient is deemed to have had a course of treatment in NHS Talking Therapies if they have had at least two clinical sessions (coded as ‘assessment and treatment’ and/or ‘treatment’) before discharge <span class="citation" data-cites="NationalCollaboratingCentreForMentalHealth2024">(<a href="#ref-NationalCollaboratingCentreForMentalHealth2024" role="doc-biblioref">National Collaborating Centre for Mental Health 2024</a>)</span>. This vignette focuses on the end codes for referrals where patients were seen and taken on for a course of treatment, and captures the recorded reason their treatment ended.</p>
-<p>The monthly dataset includes counts for each end code, available from January 2021 to July 2026. The table below shows the five end codes for referrals seen and taken on for a course of treatment, together with M076, which counts the total number of referrals that finished a course of treatment and serves as the denominator when calculating proportions. Total recorded events and the number of services contributing data are shown for each measure. The four most commonly recorded end codes are used in the figures below; the Deceased end code (M069) is recorded in too few referrals to visualise. All <a href="https://bennettoxford.github.io/nhstt/articles/metadata-monthly-core.html">monthly measures</a> implemented in the <em>nhstt</em> R package can be explored online.</p>
+<p>The monthly dataset includes counts for each end code, available from January 2021 to October 2026. The table below shows the five end codes for referrals seen and taken on for a course of treatment, together with M076, which counts the total number of referrals that finished a course of treatment and serves as the denominator when calculating proportions. Total recorded events and the number of services contributing data are shown for each measure. The four most commonly recorded end codes are used in the figures below; the Deceased end code (M069) is recorded in too few referrals to visualise. All <a href="https://bennettoxford.github.io/nhstt/articles/metadata-monthly-core.html">monthly measures</a> implemented in the <em>nhstt</em> R package can be explored online.</p>
 <div class="cell">
 <div id="tbl-monthly-end-code-measures" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-monthly-end-code-measures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 1: End codes for referrals seen and taken on for a course of treatment in the monthly NHS TT dataset (January 2021 to July 2026), with total recorded events and number of services contributing data. M076 is the denominator measure used to calculate proportions.
+Table 1: End codes for referrals seen and taken on for a course of treatment in the monthly NHS TT dataset (January 2021 to October 2026), with total recorded events and number of services contributing data. M076 is the denominator measure used to calculate proportions.
 </figcaption><div aria-describedby="tbl-monthly-end-code-measures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="zqvytsizyz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zqvytsizyz table {
+<div id="iprjcmbahn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#iprjcmbahn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zqvytsizyz thead, #zqvytsizyz tbody, #zqvytsizyz tfoot, #zqvytsizyz tr, #zqvytsizyz td, #zqvytsizyz th {
+#iprjcmbahn thead, #iprjcmbahn tbody, #iprjcmbahn tfoot, #iprjcmbahn tr, #iprjcmbahn td, #iprjcmbahn th {
   border-style: none;
 }
 
-#zqvytsizyz p {
+#iprjcmbahn p {
   margin: 0;
   padding: 0;
 }
 
-#zqvytsizyz .gt_table {
+#iprjcmbahn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -166,12 +166,12 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-left-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_caption {
+#iprjcmbahn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zqvytsizyz .gt_title {
+#iprjcmbahn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -183,7 +183,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-bottom-width: 0;
 }
 
-#zqvytsizyz .gt_subtitle {
+#iprjcmbahn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -195,7 +195,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-top-width: 0;
 }
 
-#zqvytsizyz .gt_heading {
+#iprjcmbahn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -207,13 +207,13 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-right-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_bottom_border {
+#iprjcmbahn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_col_headings {
+#iprjcmbahn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -228,7 +228,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-right-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_col_heading {
+#iprjcmbahn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -248,7 +248,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   overflow-x: hidden;
 }
 
-#zqvytsizyz .gt_column_spanner_outer {
+#iprjcmbahn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -260,15 +260,15 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   padding-right: 4px;
 }
 
-#zqvytsizyz .gt_column_spanner_outer:first-child {
+#iprjcmbahn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zqvytsizyz .gt_column_spanner_outer:last-child {
+#iprjcmbahn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zqvytsizyz .gt_column_spanner {
+#iprjcmbahn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -280,11 +280,11 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   width: 100%;
 }
 
-#zqvytsizyz .gt_spanner_row {
+#iprjcmbahn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zqvytsizyz .gt_group_heading {
+#iprjcmbahn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -310,7 +310,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   text-align: left;
 }
 
-#zqvytsizyz .gt_empty_group_heading {
+#iprjcmbahn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -325,15 +325,15 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   vertical-align: middle;
 }
 
-#zqvytsizyz .gt_from_md > :first-child {
+#iprjcmbahn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zqvytsizyz .gt_from_md > :last-child {
+#iprjcmbahn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zqvytsizyz .gt_row {
+#iprjcmbahn .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -352,7 +352,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   overflow-x: hidden;
 }
 
-#zqvytsizyz .gt_stub {
+#iprjcmbahn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -365,7 +365,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   padding-right: 5px;
 }
 
-#zqvytsizyz .gt_stub_row_group {
+#iprjcmbahn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -379,15 +379,15 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   vertical-align: top;
 }
 
-#zqvytsizyz .gt_row_group_first td {
+#iprjcmbahn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zqvytsizyz .gt_row_group_first th {
+#iprjcmbahn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zqvytsizyz .gt_summary_row {
+#iprjcmbahn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -397,16 +397,16 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   padding-right: 5px;
 }
 
-#zqvytsizyz .gt_first_summary_row {
+#iprjcmbahn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_first_summary_row.thick {
+#iprjcmbahn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zqvytsizyz .gt_last_summary_row {
+#iprjcmbahn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -416,7 +416,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-bottom-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_grand_summary_row {
+#iprjcmbahn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -426,7 +426,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   padding-right: 5px;
 }
 
-#zqvytsizyz .gt_first_grand_summary_row {
+#iprjcmbahn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -436,7 +436,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-top-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_last_grand_summary_row_top {
+#iprjcmbahn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -446,11 +446,11 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-bottom-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_striped {
+#iprjcmbahn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zqvytsizyz .gt_table_body {
+#iprjcmbahn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -459,7 +459,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-bottom-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_footnotes {
+#iprjcmbahn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -473,7 +473,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-right-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_footnote {
+#iprjcmbahn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -482,7 +482,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   padding-right: 5px;
 }
 
-#zqvytsizyz .gt_sourcenotes {
+#iprjcmbahn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -496,7 +496,7 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   border-right-color: #D3D3D3;
 }
 
-#zqvytsizyz .gt_sourcenote {
+#iprjcmbahn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -504,72 +504,72 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
   padding-right: 5px;
 }
 
-#zqvytsizyz .gt_left {
+#iprjcmbahn .gt_left {
   text-align: left;
 }
 
-#zqvytsizyz .gt_center {
+#iprjcmbahn .gt_center {
   text-align: center;
 }
 
-#zqvytsizyz .gt_right {
+#iprjcmbahn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zqvytsizyz .gt_font_normal {
+#iprjcmbahn .gt_font_normal {
   font-weight: normal;
 }
 
-#zqvytsizyz .gt_font_bold {
+#iprjcmbahn .gt_font_bold {
   font-weight: bold;
 }
 
-#zqvytsizyz .gt_font_italic {
+#iprjcmbahn .gt_font_italic {
   font-style: italic;
 }
 
-#zqvytsizyz .gt_super {
+#iprjcmbahn .gt_super {
   font-size: 65%;
 }
 
-#zqvytsizyz .gt_footnote_marks {
+#iprjcmbahn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zqvytsizyz .gt_asterisk {
+#iprjcmbahn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zqvytsizyz .gt_indent_1 {
+#iprjcmbahn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zqvytsizyz .gt_indent_2 {
+#iprjcmbahn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zqvytsizyz .gt_indent_3 {
+#iprjcmbahn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zqvytsizyz .gt_indent_4 {
+#iprjcmbahn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zqvytsizyz .gt_indent_5 {
+#iprjcmbahn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zqvytsizyz .katex-display {
+#iprjcmbahn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zqvytsizyz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#iprjcmbahn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -587,8 +587,8 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
 <tr class="gt_row_group_first even">
 <td class="gt_row gt_left" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  measure_id" style="text-align: left; vertical-align: top; font-weight: bold;">M066</td>
 <td class="gt_row gt_left" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  description" style="text-align: left; vertical-align: top;">Count of referrals with an end date in the reporting period - Improving Access to Psychological Therapies care spell end code is 'Mutually agreed completion of treatment’</td>
-<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  total_events">2,002,080</td>
-<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  n_services">119</td>
+<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  total_events">2,084,960</td>
+<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  n_services">121</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  measure_id" style="text-align: left; vertical-align: top; font-weight: bold;">M069</td>
@@ -599,20 +599,20 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
 <tr class="even">
 <td class="gt_row gt_left" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  measure_id" style="text-align: left; vertical-align: top; font-weight: bold;">M070</td>
 <td class="gt_row gt_left" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  description" style="text-align: left; vertical-align: top;">Count of referrals that ended in the reporting period with an end code of ‘Not Known (Seen and taken on for a course of treatment)’</td>
-<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  total_events">68,520</td>
-<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  n_services">60</td>
+<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  total_events">71,090</td>
+<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  n_services">61</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  measure_id" style="text-align: left; vertical-align: top; font-weight: bold;">M341</td>
 <td class="gt_row gt_left" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  description" style="text-align: left; vertical-align: top;">Count of referrals that ended in the reporting period with an end code of ‘Termination of treatment earlier than patient requested’</td>
-<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  total_events">90,200</td>
+<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  total_events">96,475</td>
 <td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  n_services">72</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  measure_id" style="text-align: left; vertical-align: top; font-weight: bold;">M344</td>
 <td class="gt_row gt_left" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  description" style="text-align: left; vertical-align: top;">Count of referrals that ended in the reporting period with an end code of ‘Termination of treatment earlier than Care Professional planned’</td>
-<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  total_events">1,143,680</td>
-<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  n_services">114</td>
+<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  total_events">1,186,310</td>
+<td class="gt_row gt_right" headers="Numerator:-Treatment-end-codes-(seen-and-taken-on-for-a-course-of-treatment)  n_services">116</td>
 </tr>
 <tr class="gt_group_heading_row odd">
 <th colspan="4" id="Denominator:-Referrals-that-finished-a-course-of-treatment" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Denominator: Referrals that finished a course of treatment</th>
@@ -620,8 +620,8 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
 <tr class="gt_row_group_first even">
 <td class="gt_row gt_left" headers="Denominator:-Referrals-that-finished-a-course-of-treatment  measure_id" style="text-align: left; vertical-align: top; font-weight: bold;">M076</td>
 <td class="gt_row gt_left" headers="Denominator:-Referrals-that-finished-a-course-of-treatment  description" style="text-align: left; vertical-align: top;">Count of referrals with a discharge date in the period that had at least two treatment sessions (excluding follow up)</td>
-<td class="gt_row gt_right" headers="Denominator:-Referrals-that-finished-a-course-of-treatment  total_events">3,731,195</td>
-<td class="gt_row gt_right" headers="Denominator:-Referrals-that-finished-a-course-of-treatment  n_services">183</td>
+<td class="gt_row gt_right" headers="Denominator:-Referrals-that-finished-a-course-of-treatment  total_events">3,897,025</td>
+<td class="gt_row gt_right" headers="Denominator:-Referrals-that-finished-a-course-of-treatment  n_services">185</td>
 </tr>
 </tbody>
 </table>
@@ -633,9 +633,9 @@ Table 1: End codes for referrals seen and taken on for a course of treatment in
 </div>
 </section><section class="level2"><h2 id="monthly-trends-and-variation-in-treatment-end-codes">Monthly trends and variation in treatment end codes<a class="anchor" aria-label="anchor" href="#monthly-trends-and-variation-in-treatment-end-codes"></a>
 </h2>
-<p>Across 67 reporting periods, these monthly data make it possible to look beyond annual totals and examine whether patterns in treatment end codes are stable or change over time.</p>
+<p>Across 70 reporting periods, these monthly data make it possible to look beyond annual totals and examine whether patterns in treatment end codes are stable or change over time.</p>
 <p>Because services differ considerably in size, we present both raw counts and proportions relative to M076 (total referrals finishing a course of treatment). We first show service-level trends across all services, then use decile bands to place two example services in context.</p>
-<p>Before presenting the results, we made two pragmatic data quality decisions for this vignette. First, we excluded 392 individual data points where the calculated proportion exceeded 100%, as these are not plausible and likely reflect recording or data quality issues. Second, we excluded 64 services with a median monthly M076 count below 20, or where any end code proportion was at or above 99% in at least one reporting period, as these patterns may be difficult to interpret reliably and require closer examination. These decisions were made to demonstrate how one might decide to work with this data and are not intended as a recommended analytical approach. In a research context, decisions about which services and data points to include or exclude should be guided by the specific research question. Where patterns in the monthly data appear unusual, cross-checking summed monthly values against the corresponding published annual report for the same period can help identify whether discrepancies reflect genuine recording differences or administrative timing effects such as delayed data entry.</p>
+<p>Before presenting the results, we made two pragmatic data quality decisions for this vignette. First, we excluded 401 individual data points where the calculated proportion exceeded 100%, as these are not plausible and likely reflect recording or data quality issues. Second, we excluded 64 services with a median monthly M076 count below 20, or where any end code proportion was at or above 99% in at least one reporting period, as these patterns may be difficult to interpret reliably and require closer examination. These decisions were made to demonstrate how one might decide to work with this data and are not intended as a recommended analytical approach. In a research context, decisions about which services and data points to include or exclude should be guided by the specific research question. Where patterns in the monthly data appear unusual, cross-checking summed monthly values against the corresponding published annual report for the same period can help identify whether discrepancies reflect genuine recording differences or administrative timing effects such as delayed data entry.</p>
 <section class="level3"><h3 id="trends-across-all-services">Trends across all services<a class="anchor" aria-label="anchor" href="#trends-across-all-services"></a>
 </h3>
 <p>The figure below shows the monthly count of referrals recorded against each of the four end codes for referrals seen and taken on for a course of treatment, across all NHS TT services. Each line represents one service. The counts show variation in the absolute volume of referrals recorded against each end code across services and over time.</p>

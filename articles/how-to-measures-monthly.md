@@ -55,8 +55,8 @@ and taken on for a course of treatment, and captures the recorded reason
 their treatment ended.
 
 The monthly dataset includes counts for each end code, available from
-January 2021 to July 2026. The table below shows the five end codes for
-referrals seen and taken on for a course of treatment, together with
+January 2021 to October 2026. The table below shows the five end codes
+for referrals seen and taken on for a course of treatment, together with
 M076, which counts the total number of referrals that finished a course
 of treatment and serves as the denominator when calculating proportions.
 Total recorded events and the number of services contributing data are
@@ -69,22 +69,22 @@ implemented in the *nhstt* R package can be explored online.
 | ID | Description | Total events | NHS TT services |
 |----|----|----|----|
 | Numerator: Treatment end codes (seen and taken on for a course of treatment) |  |  |  |
-| M066 | Count of referrals with an end date in the reporting period - Improving Access to Psychological Therapies care spell end code is 'Mutually agreed completion of treatment’ | 2,002,080 | 119 |
+| M066 | Count of referrals with an end date in the reporting period - Improving Access to Psychological Therapies care spell end code is 'Mutually agreed completion of treatment’ | 2,084,960 | 121 |
 | M069 | Count of referrals that ended in the reporting period with an end code of ‘Deceased (Seen and taken on for a course of treatment)’ | 340 | 10 |
-| M070 | Count of referrals that ended in the reporting period with an end code of ‘Not Known (Seen and taken on for a course of treatment)’ | 68,520 | 60 |
-| M341 | Count of referrals that ended in the reporting period with an end code of ‘Termination of treatment earlier than patient requested’ | 90,200 | 72 |
-| M344 | Count of referrals that ended in the reporting period with an end code of ‘Termination of treatment earlier than Care Professional planned’ | 1,143,680 | 114 |
+| M070 | Count of referrals that ended in the reporting period with an end code of ‘Not Known (Seen and taken on for a course of treatment)’ | 71,090 | 61 |
+| M341 | Count of referrals that ended in the reporting period with an end code of ‘Termination of treatment earlier than patient requested’ | 96,475 | 72 |
+| M344 | Count of referrals that ended in the reporting period with an end code of ‘Termination of treatment earlier than Care Professional planned’ | 1,186,310 | 116 |
 | Denominator: Referrals that finished a course of treatment |  |  |  |
-| M076 | Count of referrals with a discharge date in the period that had at least two treatment sessions (excluding follow up) | 3,731,195 | 183 |
+| M076 | Count of referrals with a discharge date in the period that had at least two treatment sessions (excluding follow up) | 3,897,025 | 185 |
 
 Table 1: End codes for referrals seen and taken on for a course of
-treatment in the monthly NHS TT dataset (January 2021 to July 2026),
+treatment in the monthly NHS TT dataset (January 2021 to October 2026),
 with total recorded events and number of services contributing data.
 M076 is the denominator measure used to calculate proportions.
 
 ## Monthly trends and variation in treatment end codes
 
-Across 67 reporting periods, these monthly data make it possible to look
+Across 70 reporting periods, these monthly data make it possible to look
 beyond annual totals and examine whether patterns in treatment end codes
 are stable or change over time.
 
@@ -94,7 +94,7 @@ treatment). We first show service-level trends across all services, then
 use decile bands to place two example services in context.
 
 Before presenting the results, we made two pragmatic data quality
-decisions for this vignette. First, we excluded 392 individual data
+decisions for this vignette. First, we excluded 401 individual data
 points where the calculated proportion exceeded 100%, as these are not
 plausible and likely reflect recording or data quality issues. Second,
 we excluded 64 services with a median monthly M076 count below 20, or

@@ -39,13 +39,13 @@ by each dataset.
 
 | Function | First period | Last period | Periods | Version |
 |:---|:---|:---|---:|---:|
-| [`get_measures_monthly()`](https://bennettoxford.github.io/nhstt/reference/get_measures_monthly.md) | 2021-01 | 2026-07 | 67 | [0.6.0](https://github.com/bennettoxford/nhstt/releases/download/measures-monthly-v0.6.0/measures_monthly.parquet) |
+| [`get_measures_monthly()`](https://bennettoxford.github.io/nhstt/reference/get_measures_monthly.md) | 2021-01 | 2026-10 | 70 | [0.7.0](https://github.com/bennettoxford/nhstt/releases/download/measures-monthly-v0.7.0/measures_monthly.parquet) |
 
 ### Quarterly data
 
 | Function | First period | Last period | Periods | Version |
 |:---|:---|:---|---:|---:|
-| [`get_measures_quarterly()`](https://bennettoxford.github.io/nhstt/reference/get_measures_quarterly.md) | 2022-23-q2 | 2026-27-q1 | 16 | [0.2.0](https://github.com/bennettoxford/nhstt/releases/download/measures-quarterly-v0.2.0/measures_quarterly.parquet) |
+| [`get_measures_quarterly()`](https://bennettoxford.github.io/nhstt/reference/get_measures_quarterly.md) | 2022-23-q2 | 2026-27-q2 | 17 | [0.3.0](https://github.com/bennettoxford/nhstt/releases/download/measures-quarterly-v0.3.0/measures_quarterly.parquet) |
 
 ### Annual data
 
