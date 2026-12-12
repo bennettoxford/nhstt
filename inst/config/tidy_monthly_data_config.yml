@@ -1,6 +1,7 @@
 # NHS Talking Therapies tidy monthly data configuration
 # Tidy options: clean_column_names, rename, recode, na_values, filter, as_numeric, separate, mutate, pivot_longer, clean_column_values, select
 # Rename format: new_name: old_name (use "YYYY-YY"/"YYYY-MM" keys for period-specific renames)
+# Recode format: column: {new_value: old_value} (use "YYYY-MM" keys for period-specific recodes)
 datasets:
   measures_monthly:
     clean_column_names: true
@@ -13,11 +14,19 @@ datasets:
       "2021-03":
         value: measure_value
 
+    recode:
+      # GROUP_TYPE is blank for the ICB rows in 2026-10.
+      # A blank cell reads in as NA, which YAML writes as .na.character
+      "2026-10":
+        group_type:
+          ICB: .na.character
+
     filter:
       group_type:
         - Provider
         - England
         - CommissioningRegion
+        - ICB
         - SubICB
         - SubICB/Provider
 

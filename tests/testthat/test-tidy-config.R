@@ -515,6 +515,20 @@ test_that("tidy_dataset has no missing required columns (measures_monthly)", {
   }
 })
 
+test_that("tidy_dataset keeps ICB rows (measures_monthly)", {
+  sep <- load_raw_data("measures_monthly", "2025-09", "monthly")[[1]]
+  sep$GROUP_TYPE[1:2] <- c("ICB", NA)
+  oct <- sep[2, ]
+  raw_data <- list("2025-09" = sep, "2026-10" = oct)
+
+  result <- tidy_dataset(raw_data, "measures_monthly", "monthly")
+
+  # One ICB row from 2025-09 and the recoded blank from 2026-10. A third
+  # would mean the blank in 2025-09 was recoded too
+  expect_equal(sum(result$group_type == "ICB"), 2)
+  expect_false(anyNA(result$group_type))
+})
+
 test_that("tidy_dataset snapshot test for column names (measures_monthly)", {
   raw_data <- load_raw_data(
     "measures_monthly",

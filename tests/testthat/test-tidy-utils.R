@@ -503,6 +503,29 @@ test_that("recode_values replaces mapped values only", {
   expect_equal(result$variable_b, rep("null", 3))
 })
 
+test_that("recode_values can replace NA", {
+  df <- tibble::tibble(group_type = c(NA, "SubICB"))
+
+  result <- recode_values(df, list(group_type = list(ICB = NA_character_)))
+
+  expect_equal(result$group_type, c("ICB", "SubICB"))
+})
+
+test_that("recode_values applies period mappings to that period only", {
+  df <- tibble::tibble(group_type = c(NA, "SubICB"), variable_a = "null")
+  config <- list(
+    variable_a = list(None = "null"),
+    "2026-10" = list(group_type = list(ICB = NA_character_))
+  )
+
+  oct <- recode_values(df, config, period = "2026-10")
+  sep <- recode_values(df, config, period = "2026-09")
+
+  expect_equal(oct$group_type, c("ICB", "SubICB"))
+  expect_equal(sep$group_type, c(NA, "SubICB"))
+  expect_equal(sep$variable_a, rep("None", 2))
+})
+
 test_that("recode_values ignores missing columns", {
   df <- tibble::tibble(x = "a")
 

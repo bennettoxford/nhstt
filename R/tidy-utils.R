@@ -129,18 +129,31 @@ rename_columns <- function(df, rename_config, period = NULL) {
 #' Recode values
 #'
 #' Replaces values in columns using a mapping (e.g., for a category that is
-#' labelled differently in some periods)
+#' labelled differently in some periods). Mappings under a period key (e.g.,
+#' "2026-10") apply to that period only, after the global mappings.
 #'
 #' @param df Tibble, specifying data with columns to recode
 #' @param recode_config Named list, specifying for each column a mapping of
 #'   `new_value: old_value` (e.g., list(variable_a = list(None = "null")))
+#' @param period Character, specifying the period being processed
+#'   (e.g., "2026-10"), or NULL to apply global mappings only
 #'
 #' @return Tibble with recoded values
 #'
 #' @keywords internal
-recode_values <- function(df, recode_config) {
-  for (col_name in intersect(names(recode_config), names(df))) {
-    mapping <- unlist(recode_config[[col_name]])
+recode_values <- function(df, recode_config, period = NULL) {
+  is_period_key <- grepl("^\\d{4}-\\d{2}(-q[1-4])?$", names(recode_config))
+  recodes <- recode_config[!is_period_key]
+  if (!is.null(period) && period %in% names(recode_config)) {
+    recodes <- c(recodes, recode_config[[period]])
+  }
+
+  for (i in seq_along(recodes)) {
+    col_name <- names(recodes)[i]
+    if (!col_name %in% names(df)) {
+      next
+    }
+    mapping <- unlist(recodes[[i]])
     matched <- match(df[[col_name]], mapping)
     df[[col_name]] <- ifelse(
       is.na(matched),

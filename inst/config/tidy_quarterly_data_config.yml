@@ -1,7 +1,7 @@
 # NHS Talking Therapies tidy quarterly data configuration
 # Tidy options: clean_column_names, rename, recode, na_values, filter, as_numeric, separate, mutate, pivot_longer, clean_column_values, select
 # Rename format: new_name: old_name (use "YYYY-YY-qn" keys for period-specific renames)
-# Recode format: column: {new_value: old_value}
+# Recode format: column: {new_value: old_value} (use "YYYY-YY-qn" keys for period-specific recodes)
 # Each CSV repeats the England rows, so only the ICB/sub-ICB file keeps them
 datasets:
   measures_icb_subicb_quarterly:

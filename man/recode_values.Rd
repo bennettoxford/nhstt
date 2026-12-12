@@ -4,19 +4,23 @@
 \alias{recode_values}
 \title{Recode values}
 \usage{
-recode_values(df, recode_config)
+recode_values(df, recode_config, period = NULL)
 }
 \arguments{
 \item{df}{Tibble, specifying data with columns to recode}
 
 \item{recode_config}{Named list, specifying for each column a mapping of
 \code{new_value: old_value} (e.g., list(variable_a = list(None = "null")))}
+
+\item{period}{Character, specifying the period being processed
+(e.g., "2026-10"), or NULL to apply global mappings only}
 }
 \value{
 Tibble with recoded values
 }
 \description{
 Replaces values in columns using a mapping (e.g., for a category that is
-labelled differently in some periods)
+labelled differently in some periods). Mappings under a period key (e.g.,
+"2026-10") apply to that period only, after the global mappings.
 }
 \keyword{internal}

@@ -371,8 +371,8 @@ test_that("available_nhstt_reports shows correct period counts for measures_mont
   reports <- available_nhstt_reports()
   monthly <- reports[reports$dataset == "measures_monthly", ]
 
-  # Update when adding new monthly periods (currently 2021-01 through 2026-07)
-  expect_equal(monthly$n_periods, 67)
+  # Update when adding new monthly periods (currently 2021-01 through 2026-10)
+  expect_equal(monthly$n_periods, 70)
 })
 
 test_that("available_nhstt_reports shows correct first and last periods for measures_monthly", {
@@ -381,7 +381,7 @@ test_that("available_nhstt_reports shows correct first and last periods for meas
 
   expect_equal(monthly$first_period, "2021-01")
   # Update when adding new monthly periods
-  expect_equal(monthly$last_period, "2026-07")
+  expect_equal(monthly$last_period, "2026-10")
 })
 
 test_that("available_nhstt_reports shows correct periods for quarterly datasets", {
@@ -397,9 +397,9 @@ test_that("available_nhstt_reports shows correct periods for quarterly datasets"
     )
   )
   # Update when adding new quarterly periods
-  expect_true(all(quarterly$n_periods == 16))
+  expect_true(all(quarterly$n_periods == 17))
   expect_true(all(quarterly$first_period == "2022-23-q2"))
-  expect_true(all(quarterly$last_period == "2026-27-q1"))
+  expect_true(all(quarterly$last_period == "2026-27-q2"))
 })
 
 test_that("available_nhstt_reports has a version for every dataset", {
