@@ -530,13 +530,26 @@ clean_org_names <- function(x) {
     "Lgbt",
     "Llr",
     "Iccs",
-    "Pts"
+    "Pts",
+    "Dhc",
+    "Msk",
+    "Pcpcs",
+    "Sw",
+    "Ewit",
+    "Bics",
+    "Eng"
   )
 
-  # Pattern assumes that this comes after str_to_title()
+  # Pattern assumes that this comes after str_to_title() and the lower-case step
   camel_case_words <- c(
     "Talkingspace" = "TalkingSpace",
-    "Vitaminds" = "VitaMinds"
+    "Vitaminds" = "VitaMinds",
+    "Vita Minds" = "VitaMinds",
+    "Talkplus" = "TalkPlus",
+    "Ieso" = "ieso",
+    "We are with you" = "We Are With You",
+    "Pbr" = "PbR",
+    "C\\.i\\.c" = "C.I.C"
   )
 
   # lower-case words: only when preceded by a space (not first word)

@@ -438,7 +438,20 @@ test_that("clean_org_names formats NHS TT provider names", {
     "WEST LONDON:NHS TRUST(ADULTS)",
     "TEST(SPACE BEFORE BRACKETS)",
     "TEST:SPACE AFTER COLON",
-    "THE  "
+    "THE  ",
+    "IESO DIGITAL HEALTH (UK)",
+    "DORKING HEALTHCARE LIMITED (DHC)",
+    "TALKPLUS",
+    "WE ARE WITH YOU IN SURREY",
+    "CORA HEALTH MSK",
+    "CITY & HACKNEY PRIMARY CARE PSYCHOTHERAPY CONSULTATION SERVICE (PCPCS)",
+    "OUTLOOK SW LTD",
+    "SELF HELP SERVICES (PBR)",
+    "SPIRAL HEALTH C.I.C",
+    "STARFISH-EWIT",
+    "BICS MENTAL HEALTH GATEWAY",
+    "VITA HEALTH GROUP: VITA MINDS BASILDON & BRENTWOOD",
+    "LETS CONNECT (ENG) LTD"
   )
 
   result <- clean_org_names(providers)
@@ -452,7 +465,20 @@ test_that("clean_org_names formats NHS TT provider names", {
       "West London: NHS Trust (Adults)",
       "Test (Space Before Brackets)",
       "Test: Space After Colon",
-      "The"
+      "The",
+      "ieso Digital Health (UK)",
+      "Dorking Healthcare Limited (DHC)",
+      "TalkPlus",
+      "We Are With You in Surrey",
+      "Cora Health MSK",
+      "City & Hackney Primary Care Psychotherapy Consultation Service (PCPCS)",
+      "Outlook SW LTD",
+      "Self Help Services (PbR)",
+      "Spiral Health C.I.C",
+      "Starfish-EWIT",
+      "BICS Mental Health Gateway",
+      "Vita Health Group: VitaMinds Basildon & Brentwood",
+      "Lets Connect (ENG) LTD"
     )
   )
 })
