@@ -182,7 +182,7 @@ tidy_dataset <- function(raw_data_list, dataset, frequency) {
     # Recode values before placeholders are replaced, as a placeholder can be
     # a real category in some periods (e.g. Religion "null" for "None")
     if (length(config$recode) > 0) {
-      df <- recode_values(df, config$recode)
+      df <- recode_values(df, config$recode, period = period)
     }
 
     if (length(config$na_values) > 0) {
