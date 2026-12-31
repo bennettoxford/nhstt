@@ -1,7 +1,7 @@
 ---
-title: "Metadata for annual key measures"
+title: "Annual measures"
 vignette: >
-  %\VignetteIndexEntry{metadata-annual}
+  %\VignetteIndexEntry{Annual measures}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -9,8 +9,6 @@ knitr:
     collapse: true
     comment: '#>'
 ---
-
-> **Note:** This package currently only provides metadata for the most recent annual reporting period. Not all annual measures from the table below are currently available in the tidy data provided by this package - there are some inconsistencies across the years that we need to investigate first. We plan to implement all available measures for all years in the future.
 
 ```{r}
 #| label: setup
@@ -22,6 +20,7 @@ library(reactable)
 # Metadata for annual measures
 metadata_measures_annual <- get_metadata_measures_annual() |>
   filter(dataset_name == "measures_annual") |>
+  filter(reporting_period == max(reporting_period)) |>
   select(field_name, description)
 
 metadata_measures_annual_standard <- metadata_measures_annual |>
@@ -50,8 +49,8 @@ metadata_measures_annual_measures <- metadata_measures_annual |>
 # Metadata for annual variables
 metadata_variables_annual <- get_metadata_variables_annual() |>
   filter(dataset_name == "measures_annual") |>
+  filter(reporting_period == max(reporting_period)) |>
   select(
-    variable_type,
     variable_type,
     variable_a,
     variable_b
@@ -60,11 +59,13 @@ metadata_variables_annual <- get_metadata_variables_annual() |>
 
 ## Measures
 
-The following table shows all available measures in the most recent annual key measures dataset.
+These are the measures in the latest annual report from NHS England.
+The [annual data](annual-data.html) only has some of them so far, because the reports changed over the years.
 
 ```{r}
-#| label: tab-key-measures-measures
+#| label: tbl-measures
 #| echo: false
+#| tbl-cap: "Measures in the latest annual report."
 
 reactable(
   metadata_measures_annual_measures,
@@ -97,11 +98,12 @@ reactable(
 
 ### Organisational
 
-The following table shows the standard organisational columns available for all breakdowns.
+These columns show the organisation of each row.
 
 ```{r}
-#| label: tab-key-measures-standard
+#| label: tbl-organisations
 #| echo: false
+#| tbl-cap: "Organisation columns in the annual report."
 
 reactable(
   metadata_measures_annual_standard,
@@ -132,18 +134,12 @@ reactable(
 
 ### Demographic, clinical, and treatment delivery
 
-The following table shows all available demographic, clinical, and treatment delivery variables for breakdowns.
-
-These three columns provide further options for breakdowns:
-
-- `VariableType`:	The type of variable by which the data are categorised.
-- `VariableA`: The high-level variable values for the categories
-- `VariableB`: The sub-category (where applicable - NULL if not applicable)
-
+`VariableType` is the type of breakdown, `VariableA` the group, and `VariableB` the sub-group, if there is one.
 
 ```{r}
-#| label: tab-key-measures-variables
+#| label: tbl-variables
 #| echo: false
+#| tbl-cap: "Demographic, clinical, and treatment delivery breakdowns in the annual report."
 # Following the merge cells example at:
 # https://glin.github.io/reactable/articles/cookbook/cookbook.html#merge-cells
 reactable(

@@ -1,7 +1,7 @@
 ---
-title: "Quarterly measures and breakdowns"
+title: "Quarterly measures"
 vignette: >
-  %\VignetteIndexEntry{Quarterly measures and breakdowns}
+  %\VignetteIndexEntry{Quarterly measures}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -9,8 +9,6 @@ knitr:
     collapse: true
     comment: '#>'
 ---
-
-> **Note:** The quarterly metadata comes from the most recent monthly metadata file. Older quarterly periods might have fewer, or different, measures.
 
 ```{r}
 #| label: setup
@@ -21,6 +19,8 @@ library(stringr)
 library(reactable)
 
 metadata_monthly <- get_metadata_monthly()
+
+quarterly_ids <- unique(get_measures_quarterly()$measure_id)
 
 # Metadata for quarterly measures
 metadata_quarterly_measures <- metadata_monthly |>
@@ -62,11 +62,13 @@ border_style <- JS(
 
 ## Measures
 
-In total there are **`r length(unique(metadata_quarterly_measures$measure_id))`** measures that the metadata lists as quarterly:
+The latest monthly metadata from NHS England lists **`r n_distinct(metadata_quarterly_measures$measure_id)`** quarterly measures.
+The [quarterly data](quarterly-data.html) has **`r sum(unique(metadata_quarterly_measures$measure_id) %in% quarterly_ids)`** of them.
 
 ```{r}
-#| label: tab-measures-quarterly
+#| label: tbl-measures-quarterly
 #| echo: false
+#| tbl-cap: "Quarterly measures."
 reactable(
   metadata_quarterly_measures,
   searchable = TRUE,
@@ -94,30 +96,24 @@ reactable(
 )
 ```
 
-The quarterly data also include the waiting time measures `M347` to `M350` and `M352` to `M355`, which the metadata lists as monthly measures.
-See `vignette("metadata-monthly-core")` for their descriptions.
+The data also has the waiting time measures `M347` to `M350` and `M352` to `M355`, see [Monthly core measures](monthly-measures-core.html).
 
 ## Breakdowns
 
 ### Organisational
 
-The `org_type` column shows the organisation level of each row (e.g., England, CommissioningRegion, ICB, SubICB, Provider, SubICB-Provider).
-The `icb_code`, `sub_icb_code` and `provider_code` columns (and their name columns) are filled for the levels that apply to the row and `NA` otherwise.
+The `org_type` column shows the organisation level of each row, see [Quarterly data](quarterly-data.html).
 
 ### Demographic and clinical
 
-These three columns provide further options for breakdowns:
-
-- `variable_type`: The type of variable by which the data are categorised.
-- `variable_a`: The high-level variable values for the categories.
-- `variable_b`: The sub-category, where applicable. `NA` if not applicable.
-
-The data also include a `Total` variable type with all records.
-The following table shows the other **`r nrow(metadata_quarterly_variables)`** breakdowns:
+The `variable_type` column shows the type of breakdown, `variable_a` the group, and `variable_b` the sub-group, if there is one.
+Rows with the variable type `Total` include all records.
+There are **`r nrow(metadata_quarterly_variables)`** other breakdowns:
 
 ```{r}
-#| label: tab-variables-quarterly
+#| label: tbl-variables-quarterly
 #| echo: false
+#| tbl-cap: "Demographic and clinical breakdowns in the quarterly data."
 # Following the merge cells example at:
 # https://glin.github.io/reactable/articles/cookbook/cookbook.html#merge-cells
 reactable(

@@ -3,6 +3,10 @@
 \name{get_measures_annual}
 \alias{get_measures_annual}
 \title{Get annual key performance measures}
+\source{
+NHS England.
+\href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
+}
 \usage{
 get_measures_annual(periods = NULL, use_cache = TRUE, version = NULL)
 }
@@ -42,8 +46,4 @@ measures_df <- get_measures_annual(use_cache = FALSE)
 # Pin to a specific data version for reproducibility
 measures_df <- get_measures_annual(version = "0.1.0")
 }
-}
-\references{
-NHS England.
-\href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
 }

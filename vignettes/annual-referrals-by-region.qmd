@@ -1,7 +1,7 @@
 ---
-title: "Referrals and finished treatments"
+title: "Compare referrals and finished treatments by region"
 vignette: >
-  %\VignetteIndexEntry{Referrals and finished treatments}
+  %\VignetteIndexEntry{Compare referrals and finished treatments by region}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -10,14 +10,12 @@ knitr:
     comment: '#>'
 ---
 
-> **Note:** This guide is for illustration purposes only and may contain errors. It demonstrates example usage of the dataset and functions, but results should not be interpreted as validated analyses.
+> **Note:** This guide is an example of how to use the data and may contain errors. We have not validated the results.
 
-This example demonstrates how to explore annual NHS Talking Therapies reports using the `nhstt` package.
-We'll look at regional trends in depression referrals and finished treatments to illustrate the basic workflow for accessing and visualising this publicly available data.
+This guide shows how to compare depression referrals and finished treatments by region with the annual data.
+See [Annual data](annual-data.html) for a description of the dataset, and [Annual measures](annual-measures.html) for the measures and breakdowns.
 
-## Setup
-
-We start by loading the necessary packages and downloading the annual key measures dataset with `get_measures_annual()`. This report contains annual performance indicators for NHS Talking Therapies services across England.
+## Load the data
 
 ```{r}
 #| label: setup
@@ -41,26 +39,19 @@ selected_measure_labels <- c(
 selected_org_type <- "Commissioning Region"
 excluded_org_name <- "UNKNOWN"
 selected_measure_statistic <- "count"
+# The variable type was renamed after 2019-20
+selected_variable_type <- c("Problem Descriptor", "Presenting Complaint")
 selected_variable_a <- "Depression"
+selected_variable_b <- "NULL"
 
 # Get measures_annual data
-measures_annual <- get_measures_annual(
-  periods = c(
-    "2019-20",
-    "2020-21",
-    "2021-22",
-    "2022-23",
-    "2023-24",
-    "2024-25",
-    "2025-26"
-  )
-)
+measures_annual <- get_measures_annual() |>
+  filter(reporting_period >= "2019-20")
 ```
 
-## Select data for analysis
+## Select the data
 
-Here we filter the data to focus on received referrals and finished treatments at the regional level.
-This step requires careful exploration of the underlying data structure.
+We select referrals received and finished courses of treatment for depression in each region:
 
 ```{r}
 #| label: select-data
@@ -70,12 +61,16 @@ selected_measures <- measures_annual |>
   filter(org_name != excluded_org_name) |>
   filter(measure_name %in% names(selected_measure_labels)) |>
   filter(measure_statistic == selected_measure_statistic) |>
+  filter(variable_type %in% selected_variable_type) |>
   filter(variable_a == selected_variable_a) |>
+  filter(variable_b == selected_variable_b) |>
   select(
     start_date,
     end_date,
     org_name,
+    variable_type,
     variable_a,
+    variable_b,
     measure_statistic,
     measure_name,
     value
@@ -94,17 +89,19 @@ selected_measures <- selected_measures |>
   )
 ```
 
-## Create figure
+## Create a figure
 
-Finally, we visualise the trends over time for each region.
+@fig-referrals-region shows the trends in each region, arranged like a map of England.
 
 ```{r}
-#| label: fig-example
-#| echo: false
+#| label: fig-referrals-region
+#| code-fold: true
+#| code-summary: "Show figure code"
 #| fig-height: 9.6
 #| fig-width: 10
 #| fig-cap: Trends for counts of referrals received and finished course of treatment
 #|   for depression broken down by region.
+#| fig-alt: "Line charts of referrals received and finished courses of treatment for depression, with one panel for each region."
 # Arrange regions roughly as they sit on a map of England
 region_order <- c(
   "North West",

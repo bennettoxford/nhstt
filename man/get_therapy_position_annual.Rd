@@ -3,6 +3,10 @@
 \name{get_therapy_position_annual}
 \alias{get_therapy_position_annual}
 \title{Get position of therapy types within the referral pathways}
+\source{
+NHS England.
+\href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
+}
 \usage{
 get_therapy_position_annual(periods = NULL, use_cache = TRUE, version = NULL)
 }
@@ -20,9 +24,9 @@ Tibble with key measures data in long format
 }
 \description{
 Get the number of courses of therapy by therapy type and position within the referral pathway.
-A course of therapy is a set of 2 or more attended treatment appointments where the same therapy type is recorded that occur within a referral pathway.
+A course of therapy is 2 or more attended treatment appointments in a referral pathway with the same therapy type recorded.
 Counts are based on referrals finishing a course of treatment in the year.
-Other low/high internsity and low/high employment support therapy types have been excluded from theses analyses.
+Other low/high intensity and low/high employment support therapy types are excluded.
 }
 \examples{
 \dontrun{
@@ -38,8 +42,4 @@ therapy_df <- get_therapy_position_annual(use_cache = FALSE)
 # Pin to a specific data version for reproducibility
 therapy_df <- get_therapy_position_annual(version = "0.1.0")
 }
-}
-\references{
-NHS England.
-\href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
 }

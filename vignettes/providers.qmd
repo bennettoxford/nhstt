@@ -1,7 +1,7 @@
 ---
-title: "Overview of NHS TT providers"
+title: "NHS TT providers"
 vignette: >
-  %\VignetteIndexEntry{Overview of NHS TT providers}
+  %\VignetteIndexEntry{NHS TT providers}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -112,17 +112,23 @@ shared_providers <- SharedData$new(
 )
 ```
 
-> **Note:** This page shows providers as listed by the NHS Organisation Data Service (ODS)[^ods] on `r retrieved_date`. We have not cleaned this data yet, so it has some known issues. For example, some providers are listed as active but have not submitted data recently.
+`get_metadata_providers()` returns the details of all NHS Talking Therapies (NHS TT) providers in the annual reports.
+The data is from the NHS Organisation Data Service (ODS)[^ods] on `r retrieved_date`.
+
+> **Note:** We have not cleaned this data yet. For example, some providers are listed as active but have not submitted data recently.
+
+Click on a region or use the search to find a provider.
+See [Submission history](submission-history.html) for the number of providers over time.
 
 [^ods]: Organisation details come from the [NHS Organisation Data Service (ODS)](https://www.odsdatasearchandexport.nhs.uk/).
 
 ```{r}
 #| label: map-and-table
-# The map interactions are in assets/metadata-providers.js and the styles in
-# assets/metadata-providers.css. Region boundaries come from
+# The map interactions are in assets/providers.js and the styles in
+# assets/providers.css. Region boundaries come from
 # update_region_boundaries().
 map_interactions <- paste(
-  readLines("assets/metadata-providers.js", warn = FALSE),
+  readLines("assets/providers.js", warn = FALSE),
   collapse = "\n"
 )
 regions_geojson <- paste(
@@ -260,7 +266,7 @@ reporting_buttons <- div(
 )
 
 tagList(
-  includeCSS("assets/metadata-providers.css"),
+  includeCSS("assets/providers.css"),
   reporting_buttons,
   div(
     class = "provider-layout",

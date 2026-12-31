@@ -1,4 +1,4 @@
-// Map interactions for metadata-providers.qmd, passed to htmlwidgets::onRender().
+// Map interactions for providers.qmd, passed to htmlwidgets::onRender().
 // Every filter is a crosstalk filter on the "providers" group, so the map, the
 // table, and the table footer count always agree.
 function(el, x, data) {

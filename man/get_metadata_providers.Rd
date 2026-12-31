@@ -3,6 +3,10 @@
 \name{get_metadata_providers}
 \alias{get_metadata_providers}
 \title{Get provider organisation metadata}
+\source{
+NHS Organisation Data Service.
+\href{https://www.odsdatasearchandexport.nhs.uk/}{ODS Data Search and Export}
+}
 \usage{
 get_metadata_providers(use_cache = TRUE, version = NULL)
 }

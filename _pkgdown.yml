@@ -27,52 +27,64 @@ home:
     structure: [links, license, citation, authors, dev]
 
 navbar:
-  title: nhstt
-  type: default
-  left:
-    - text: "Function reference"
-      href: reference/index.html
-    - text: "How-to guides"
+  structure:
+    left: [intro, guides, datasets, measures, reference, news]
+  components:
+    guides:
+      text: How-to guides
       menu:
-        - text: "Monthly data"
-        - text: "Treatment end codes"
-          href: articles/how-to-measures-monthly.html
-        - text: -------
-        - text: "Quarterly data"
-        - text: "Reliable recovery by age group"
-          href: articles/how-to-measures-quarterly.html
-        - text: -------
-        - text: "Annual data"
-        - text: "Referrals and finished treatments"
-          href: articles/how-to-measures-annual.html
-    - text: "Data descriptions"
+      - text: Monthly data
+      - text: Analyse treatment end codes
+        href: articles/monthly-treatment-end-codes.html
+      - text: '---------'
+      - text: Quarterly data
+      - text: Compare reliable recovery by age group
+        href: articles/quarterly-reliable-recovery-by-age.html
+      - text: '---------'
+      - text: Annual data
+      - text: Compare referrals and finished treatments by region
+        href: articles/annual-referrals-by-region.html
+    datasets:
+      text: Datasets
       menu:
-        - text: "NHS TT providers"
-        - text: "Overview"
-          href: articles/metadata-providers.html
-        - text: "Submission history"
-          href: articles/metadata-providers-submission-history.html
-        - text: -------
-        - text: "Data quality"
-        - text: "Differences across reporting periods"
-          href: articles/data-description-counts.html
-    - text: "Measure descriptions"
+      - text: NHS TT publications
+      - text: Monthly data
+        href: articles/monthly-data.html
+      - text: Quarterly data
+        href: articles/quarterly-data.html
+      - text: Annual data
+        href: articles/annual-data.html
+      - text: '---------'
+      - text: Metadata
+      - text: NHS TT providers
+        href: articles/providers.html
+      - text: '---------'
+      - text: Data quality reports
+      - text: Submission history
+        href: articles/submission-history.html
+      - text: Differences across reporting periods
+        href: articles/reporting-period-differences.html
+    measures:
+      text: Measures
       menu:
-        - text: "Monthly metadata"
-        - text: "Core measures"
-          href: articles/metadata-monthly-core.html
-        - text: "Employment Advisor (EA) measures"
-          href: articles/metadata-monthly-ea.html
-        - text: "Long-term Condition (LTC) measures"
-          href: articles/metadata-monthly-ltc.html
-        - text: -------
-        - text: "Quarterly metadata"
-        - text: "Measures and breakdowns"
-          href: articles/metadata-quarterly.html
-        - text: -------
-        - text: "Annual metadata"
-        - text: "Measures and breakdowns"
-          href: articles/metadata-annual.html
+      - text: Monthly
+      - text: Core measures
+        href: articles/monthly-measures-core.html
+      - text: Employment Advisor measures
+        href: articles/monthly-measures-ea.html
+      - text: Long-term Condition measures
+        href: articles/monthly-measures-ltc.html
+      - text: '---------'
+      - text: Quarterly
+      - text: Measures and breakdowns
+        href: articles/quarterly-measures.html
+      - text: '---------'
+      - text: Annual
+      - text: Measures and breakdowns
+        href: articles/annual-measures.html
+    news:
+      text: News
+      href: news/index.html
 
 reference:
   - title: "Monthly data"
@@ -111,26 +123,30 @@ reference:
       - summarise_percentiles
 
 articles:
-  - title: "How-to guides"
-    desc: "Step-by-step guides for analysing NHS TT data"
+  - title: Get started
     contents:
-      - how-to-measures-monthly
-      - how-to-measures-quarterly
-      - how-to-measures-annual
-  - title: "NHS TT providers"
-    desc: "Map, table, and submission history of NHS TT providers"
+      - nhstt
+  - title: How-to guides
     contents:
-      - metadata-providers
-      - metadata-providers-submission-history
-  - title: "Data quality"
-    desc: "Checks of the NHS TT datasets"
+      - monthly-treatment-end-codes
+      - quarterly-reliable-recovery-by-age
+      - annual-referrals-by-region
+  - title: NHS TT publications
     contents:
-      - data-description-counts
-  - title: "Measure descriptions"
-    desc: "Descriptions of the measures in the monthly, quarterly, and annual reports"
+      - monthly-data
+      - quarterly-data
+      - annual-data
+  - title: Metadata
     contents:
-      - metadata-monthly-core
-      - metadata-monthly-ea
-      - metadata-monthly-ltc
-      - metadata-quarterly
-      - metadata-annual
+      - providers
+  - title: Data quality reports
+    contents:
+      - submission-history
+      - reporting-period-differences
+  - title: Measures
+    contents:
+      - monthly-measures-core
+      - monthly-measures-ea
+      - monthly-measures-ltc
+      - quarterly-measures
+      - annual-measures

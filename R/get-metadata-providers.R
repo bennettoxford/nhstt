@@ -12,6 +12,10 @@
 #'   provider appears in the annual, quarterly, and monthly data.
 #'   `*_latest_period` is the latest period in that data.
 #'
+#' @source
+#' NHS Organisation Data Service.
+#' [ODS Data Search and Export](https://www.odsdatasearchandexport.nhs.uk/)
+#'
 #' @export
 #' @examples
 #' \dontrun{

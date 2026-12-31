@@ -3,9 +3,9 @@
 #' Combines the "Data measures (main)" and "Data measures (additional)"
 #' sheets released alongside the annual NHS Talking Therapies reports.
 #'
-#' @references
+#' @source
 #' NHS England.
-#' \href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
+#' [NHS Talking Therapies for Anxiety and Depression Annual Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 #'
 #' @inheritParams get_measures_annual
 #'
@@ -28,9 +28,9 @@ get_metadata_measures_annual <- function(
 #' Combines the "Variables (main)" and "Variables (additional)" sheets
 #' released alongside the annual NHS Talking Therapies reports.
 #'
-#' @references
+#' @source
 #' NHS England.
-#' \href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
+#' [NHS Talking Therapies for Anxiety and Depression Annual Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 #'
 #' @inheritParams get_measures_annual
 #'

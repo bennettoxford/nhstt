@@ -1,0 +1,108 @@
+---
+title: "Get started"
+vignette: >
+  %\VignetteIndexEntry{Get started}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    R.options:
+      width: 150
+---
+
+The `nhstt` package gives you tidy, analysis-ready data from the public NHS Talking Therapies (NHS TT) reports in England.
+
+## Installation
+
+Install the package from GitHub:
+
+```{r}
+#| label: install
+#| eval: false
+# install.packages("pak")
+pak::pak("bennettoxford/nhstt")
+```
+
+## Load the data
+
+There are monthly, quarterly, and annual datasets, each with its own `get_*()` function.
+Use `periods` to get only the reporting periods you need:
+
+```{r}
+#| label: load-data
+#| message: false
+library(nhstt)
+library(dplyr)
+
+df_annual <- get_measures_annual(periods = c("2024-25", "2025-26"))
+
+df_annual
+```
+
+Files are stored locally after the first download.
+By default you get the latest data version that your installed package knows about.
+Update the package to get newer data.
+Set the data version to keep your analysis reproducible:
+
+```{r}
+#| label: set-version
+#| message: false
+available_versions("measures_annual")
+
+df_annual <- get_measures_annual(
+  periods = c("2024-25", "2025-26"),
+  version = "0.5.0"
+)
+```
+
+Use `cache_clear()` to remove all stored files.
+
+## Get referrals in England
+
+The data has one row for each measure, organisation, and breakdown.
+Filter it to get the number of referrals received in England:
+
+```{r}
+#| label: example
+df_annual |>
+  filter(
+    org_type == "England",
+    variable_type == "Total",
+    measure_name == "referrals_received"
+  ) |>
+  select(
+    reporting_period,
+    org_type,
+    variable_type,
+    variable_a,
+    variable_b,
+    measure_name,
+    measure_statistic,
+    value
+  )
+```
+
+## Next steps
+
+NHS TT publications:
+
+- [Monthly data](monthly-data.html)
+- [Quarterly data](quarterly-data.html)
+- [Annual data](annual-data.html)
+
+Metadata:
+
+- [NHS TT providers](providers.html)
+
+Data quality reports:
+
+- [Submission history](submission-history.html)
+- [Differences across reporting periods](reporting-period-differences.html)
+
+How-to guides:
+
+- [Analyse treatment end codes](monthly-treatment-end-codes.html)
+- [Compare reliable recovery by age group](quarterly-reliable-recovery-by-age.html)
+- [Compare referrals and finished treatments by region](annual-referrals-by-region.html)

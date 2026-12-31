@@ -3,6 +3,10 @@
 \name{get_measures_monthly}
 \alias{get_measures_monthly}
 \title{Get monthly activity and performance measures}
+\source{
+NHS England.
+\href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors}{NHS Talking Therapies Monthly Statistics Including Employment Advisors}
+}
 \usage{
 get_measures_monthly(periods = NULL, use_cache = TRUE, version = NULL)
 }
@@ -37,9 +41,6 @@ measures_df <- get_measures_monthly(version = "0.3.0")
 }
 }
 \references{
-NHS England.
-\href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors}{NHS Talking Therapies Monthly Statistics Including Employment Advisors}
-
 NHS England.
 \href{https://digital.nhs.uk/binaries/content/assets/website-assets/data-and-information/datasets/nhs-talking-therapies/nhs_talking_therapies_dq_note-260327.xlsx}{NHS Talking Therapies Data Quality Note (monthly, quarterly)}
 }

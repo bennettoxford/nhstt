@@ -1,7 +1,7 @@
 ---
-title: "Core measures"
+title: "Monthly core measures"
 vignette: >
-  %\VignetteIndexEntry{Core measures}
+  %\VignetteIndexEntry{Monthly core measures}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -10,8 +10,6 @@ knitr:
     comment: '#>'
 ---
 
-> **Note:** This package currently only provides metadata for the most recent monthly reporting period. Older monthly periods might have less, or different measures.
-
 ```{r}
 #| label: setup
 #| include: false
@@ -19,17 +17,21 @@ library(nhstt)
 library(dplyr)
 library(reactable)
 
+monthly_ids <- unique(get_measures_monthly()$measure_id)
+
 # Metadata for monthly core measures
 metadata_monthly_core <- get_metadata_monthly() |>
   filter(measure_type == "Core") |>
   select(measure_id, description)
 ```
 
-In total there are **`r length(unique(metadata_monthly_core$measure_id))`** monthly _core_ measures:
+The latest monthly metadata from NHS England lists **`r n_distinct(metadata_monthly_core$measure_id)`** core measures.
+The [monthly data](monthly-data.html) has **`r sum(unique(metadata_monthly_core$measure_id) %in% monthly_ids)`** of them.
 
 ```{r}
-#| label: tab-measures-monthly-core
+#| label: tbl-measures-monthly-core
 #| echo: false
+#| tbl-cap: "Monthly core measures."
 
 reactable(
   metadata_monthly_core,
