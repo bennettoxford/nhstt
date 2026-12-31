@@ -25,6 +25,8 @@ Install the package from GitHub:
 pak::pak("bennettoxford/nhstt")
 ```
 
+On Windows, you may also need the version of [Rtools](https://cran.r-project.org/bin/windows/Rtools/) that matches your version of R.
+
 ## Load the data
 
 There are monthly, quarterly, and annual datasets, each with its own `get_*()` function.

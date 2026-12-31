@@ -60,6 +60,10 @@ Install the development version from GitHub:
 pak::pak("bennettoxford/nhstt")
 ```
 
+On Windows, you may also need the version of
+[Rtools](https://cran.r-project.org/bin/windows/Rtools/) that matches
+your version of R.
+
 ## Usage
 
 ``` r
