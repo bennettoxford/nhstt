@@ -3,6 +3,10 @@
 \name{get_metadata_variables_annual}
 \alias{get_metadata_variables_annual}
 \title{Get annual metadata for variable derivations}
+\source{
+NHS England.
+\href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
+}
 \usage{
 get_metadata_variables_annual(periods = NULL, use_cache = TRUE, version = NULL)
 }
@@ -26,8 +30,4 @@ released alongside the annual NHS Talking Therapies reports.
 \dontrun{
 variables_meta <- get_metadata_variables_annual()
 }
-}
-\references{
-NHS England.
-\href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
 }

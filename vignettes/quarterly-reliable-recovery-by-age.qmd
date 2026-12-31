@@ -1,7 +1,7 @@
 ---
-title: "Reliable recovery by age group"
+title: "Compare reliable recovery by age group"
 vignette: >
-  %\VignetteIndexEntry{Reliable recovery by age group}
+  %\VignetteIndexEntry{Compare reliable recovery by age group}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -10,19 +10,12 @@ knitr:
     comment: '#>'
 ---
 
-> **Note:** This guide is for illustration purposes only and may contain errors. It demonstrates example usage of the dataset and functions, but results should not be interpreted as validated analyses.
+> **Note:** This guide is an example of how to use the data and may contain errors. We have not validated the results.
 
-This example shows how to explore quarterly NHS Talking Therapies reports with the `nhstt` package.
-The quarterly data uses the same measure IDs as the monthly data, such as M195 for reliable recovery.
-It also adds demographic and clinical breakdowns, such as age group, ethnicity and religion.
-The [quarterly metadata](https://bennettoxford.github.io/nhstt/articles/metadata-quarterly.html) lists all measures and breakdowns.
+This guide shows how to compare reliable recovery by age group and region with the quarterly data.
+See [Quarterly data](quarterly-data.html) for a description of the dataset, and [Quarterly measures](quarterly-measures.html) for all measures and breakdowns.
 
-Here we look at reliable recovery by age group in each NHS England commissioning region.
-
-## Setup and data selection
-
-We load the R packages and the quarterly measures with `get_measures_quarterly()`.
-We also set the region and age group filters we use later.
+## Load and select the data
 
 ```{r}
 #| label: setup
@@ -101,8 +94,7 @@ selected_age <- selected_age |>
 
 ### England in the first and last quarter
 
-@tbl-england shows how many referrals reliably recovered (M193) and the percentage that reliably recovered (M195) in England.
-It covers every age group in the first and last quarter of the data.
+@tbl-england shows the count (`M193`) and percentage (`M195`) of referrals that reliably recovered in England in the first and last quarter of the data.
 
 ```{r}
 #| label: tbl-england
@@ -174,8 +166,7 @@ table_data |>
 
 ### Trends and variation by region and age groups
 
-@fig-age shows reliable recovery over time in each region.
-It only shows the four largest age groups for clarity.
+@fig-age shows reliable recovery in each region for the four largest age groups.
 
 ```{r}
 #| label: fig-age
@@ -184,6 +175,7 @@ It only shows the four largest age groups for clarity.
 #| fig-height: 11
 #| fig-width: 10
 #| fig-cap: Percentage of referrals that reliably recovered (M195) over time for the four largest age groups, by region.
+#| fig-alt: "Line charts of the percentage of referrals that reliably recovered, with one panel for each region and one line for each of the four largest age groups."
 # Arrange regions roughly as they sit on a map of England
 region_order <- c(
   "North West",

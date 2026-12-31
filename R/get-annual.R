@@ -16,9 +16,9 @@
 #'
 #' @return Tibble with key measures data in long format
 #'
-#' @references
+#' @source
 #' NHS England.
-#' \href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
+#' [NHS Talking Therapies for Anxiety and Depression Annual Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 #'
 #' @export
 #' @examples
@@ -43,10 +43,10 @@ get_measures_annual <- function(
   get_tidy_dataset("measures_annual", periods, use_cache, version)
 }
 
-#' Get annual Patient Reported Outcome measures (PROMs)
+#' Get annual patient-reported outcome measures (PROMs)
 #'
-#' Get annual Patient Reported Outcome Measures (PROMs) mean and SD broken down by
-#' therapy type, problem descriptor, and providers.
+#' Get the mean and standard deviation (SD) of annual patient-reported outcome
+#' measures, broken down by therapy type, problem descriptor, and provider.
 #'
 #' @param periods Character vector, specifying periods (e.g., "2023-24", "2024-25").
 #' If NULL (default), returns all available annual periods
@@ -56,9 +56,9 @@ get_measures_annual <- function(
 #'
 #' @return Tibble with key measures data in long format
 #'
-#' @references
+#' @source
 #' NHS England.
-#' \href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
+#' [NHS Talking Therapies for Anxiety and Depression Annual Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 #'
 #' @export
 #' @examples
@@ -86,9 +86,9 @@ get_proms_annual <- function(
 #' Get position of therapy types within the referral pathways
 #'
 #' Get the number of courses of therapy by therapy type and position within the referral pathway.
-#' A course of therapy is a set of 2 or more attended treatment appointments where the same therapy type is recorded that occur within a referral pathway.
+#' A course of therapy is 2 or more attended treatment appointments in a referral pathway with the same therapy type recorded.
 #' Counts are based on referrals finishing a course of treatment in the year.
-#' Other low/high internsity and low/high employment support therapy types have been excluded from theses analyses.
+#' Other low/high intensity and low/high employment support therapy types are excluded.
 #'
 #' @param periods Character vector, specifying periods (e.g., "2023-24", "2024-25").
 #' If NULL (default), returns all available annual periods
@@ -98,9 +98,9 @@ get_proms_annual <- function(
 #'
 #' @return Tibble with key measures data in long format
 #'
-#' @references
+#' @source
 #' NHS England.
-#' \href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports}{NHS Talking Therapies for Anxiety and Depression Annual Reports}
+#' [NHS Talking Therapies for Anxiety and Depression Annual Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 #'
 #' @export
 #' @examples

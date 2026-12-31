@@ -1,5 +1,5 @@
 [format]
 exclude = [
-  "vignettes/how-to-measures-monthly.qmd",
-  "vignettes/how-to-measures-annual.qmd"
+  "vignettes/monthly-treatment-end-codes.qmd",
+  "vignettes/annual-referrals-by-region.qmd"
 ]

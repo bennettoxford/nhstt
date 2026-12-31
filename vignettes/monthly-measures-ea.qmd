@@ -1,7 +1,7 @@
 ---
-title: "Long-term Condition measures"
+title: "Monthly Employment Advisor measures"
 vignette: >
-  %\VignetteIndexEntry{Long-term Condition measures}
+  %\VignetteIndexEntry{Monthly Employment Advisor measures}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -10,8 +10,6 @@ knitr:
     comment: '#>'
 ---
 
-> **Note:** This package currently only provides metadata for the most recent monthly reporting period. Older monthly periods might have less, or different measures.
-
 ```{r}
 #| label: setup
 #| include: false
@@ -19,20 +17,24 @@ library(nhstt)
 library(dplyr)
 library(reactable)
 
-# Metadata for monthly LTC measures
-metadata_monthly_ltc <- get_metadata_monthly() |>
-  filter(measure_type == "LTC") |>
+monthly_ids <- unique(get_measures_monthly()$measure_id)
+
+# Metadata for monthly EA measures
+metadata_monthly_ea <- get_metadata_monthly() |>
+  filter(measure_type == "EA") |>
   select(measure_id, description)
 ```
 
-In total there are **`r length(unique(metadata_monthly_ltc$measure_id))`** monthly Long-term Condition (LTC) measures:
+The latest monthly metadata from NHS England lists **`r n_distinct(metadata_monthly_ea$measure_id)`** Employment Advisor (EA) measures.
+The [monthly data](monthly-data.html) has **`r sum(unique(metadata_monthly_ea$measure_id) %in% monthly_ids)`** of them.
 
 ```{r}
-#| label: tab-measures-monthly-ltc
+#| label: tbl-measures-monthly-ea
 #| echo: false
+#| tbl-cap: "Monthly Employment Advisor (EA) measures."
 
 reactable(
-  metadata_monthly_ltc,
+  metadata_monthly_ea,
   searchable = TRUE,
   sortable = FALSE,
   defaultPageSize = 10,
@@ -40,7 +42,7 @@ reactable(
     measure_id = colDef(
       name = "Measure ID and description",
       cell = function(value, index) {
-        description <- metadata_monthly_ltc$description[index]
+        description <- metadata_monthly_ea$description[index]
         htmltools::tags$div(
           htmltools::tags$code(
             style = "color: #2A788EFF;",

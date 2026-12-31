@@ -14,16 +14,16 @@ Run `just list` to see all available recipes.
 
 ## Data pipeline
 
-Users call `get_*()`, which reads `tidy_data_sources.yml` for the
-current version and URL, downloads the pre-built parquet if not already
-cached, and caches it to `~/.cache/R/nhstt/tidy/{dataset}.parquet`.
-Subsequent calls return the cached file instantly.
+Users call `get_*()`, which reads the current version and URL from
+`tidy_data_sources.yml`. It downloads the pre-built parquet and caches
+it at `~/.cache/R/nhstt/tidy/{dataset}.parquet`. Later calls read the
+cached file.
 
-Developers run `build_tidy_data(dataset)` (`just build-data` for all),
-which downloads raw source files, applies the tidy pipeline for every
-period, and writes a combined parquet to `data-raw/`. Parquets are
-published as GitHub Release assets and are directly usable from Python,
-Julia, or any language that reads parquet.
+Developers run `build_tidy_data(dataset)`, or `just build-data` for all
+datasets. This downloads the raw source files, applies the tidy pipeline
+to every period, and writes a combined parquet to `data-raw/`. We
+publish the parquets as GitHub Release assets, so you can also use them
+from Python, Julia, or any language that reads parquet.
 
 ### Available datasets
 
@@ -32,21 +32,21 @@ Julia, or any language that reads parquet.
 | `get_measures_annual()` | annual | 2012-13 | 2025-26 | 14 | 0.5.0 |
 | `get_proms_annual()` | annual | 2019-20 | 2025-26 | 7 | 0.3.0 |
 | `get_therapy_position_annual()` | annual | 2019-20 | 2025-26 | 7 | 0.2.0 |
-| `get_measures_monthly()` | monthly | 2021-01 | 2026-07 | 67 | 0.6.0 |
-| `get_measures_quarterly()` | quarterly | 2022-23-q2 | 2026-27-q1 | 16 | 0.2.0 |
+| `get_measures_monthly()` | monthly | 2021-01 | 2026-10 | 70 | 0.7.0 |
+| `get_measures_quarterly()` | quarterly | 2022-23-q2 | 2026-27-q2 | 17 | 0.3.0 |
 | `get_metadata_measures_annual()` | annual | 2024-25 | 2025-26 | 2 | 0.2.0 |
 | `get_metadata_variables_annual()` | annual | 2024-25 | 2025-26 | 2 | 0.2.0 |
 | `get_metadata_monthly()` | monthly | 2026-07 | 2026-07 | 1 | 0.2.0 |
-| `get_metadata_providers()` | live | current | current | 1 | 0.2.0 |
+| `get_metadata_providers()` | live | current | current | 1 | 0.3.0 |
 
 ### Approximate build times
 
-One period timed per dataset, multiplied by the number of periods. These
-numbers are hardcoded (last measured 2026-07-13) — they are not
-re-measured on render because timing a build of every dataset takes
-ages. To update them, run the `build-times` chunk in `DEVELOPERS.Rmd`
-interactively (it has `eval = FALSE`) and paste the table it prints over
-the one below.
+We timed one period per dataset and multiplied it by the number of
+periods. The numbers are hardcoded and were last measured on 2026-07-13.
+They are not measured again on render because timing a build of every
+dataset takes ages. To update them, run the `build-times` chunk in
+`DEVELOPERS.Rmd` interactively (it has `eval = FALSE`) and paste the
+table it prints over the one below.
 
 | Dataset | Timed period | Periods | Time for one (s) | Est. full build (min) |
 |:---|:---|---:|---:|---:|
@@ -85,20 +85,20 @@ Some measures are missing in early years.
 
 ## Publishing new data
 
-Each dataset is released independently — updating monthly data does not
-affect annual dataset versions or caches.
+Each dataset has its own releases. Updating the monthly data does not
+affect the versions or caches of the annual datasets.
 
 1.  Update raw config (e.g. `raw_monthly_data_config.yml`) with new
     sources
 
 2.  Add the new version (`version` + `url`) at the top of the dataset’s
-    `versions` list in `inst/config/tidy_data_sources.yml` — the first
+    `versions` list in `inst/config/tidy_data_sources.yml`. The first
     entry is the default. Copy the `url` from the previous entry and
-    update the version; `just release` creates the tag
+    update the version. `just release` creates the tag
     `{dataset-with-dashes}-v{version}`, so the URL is
     `https://github.com/bennettoxford/nhstt/releases/download/{tag}/{dataset}.parquet`
 
-3.  `just build-data` — rebuilds all parquets and writes to `data-raw/`
+3.  Run `just build-data` to rebuild all parquets in `data-raw/`
 
 4.  Push the branch, then create a GitHub Release with `just release`.
     It tags the current branch, so you can run it from a pull request
@@ -109,23 +109,25 @@ affect annual dataset versions or caches.
     ```
 
 5.  Check the `url` in `tidy_data_sources.yml` matches the parquet asset
-    URL on the release page (copy-paste it if not)
+    URL on the release page. If not, copy it from there
 
 6.  Run `just docs` to check the vignettes with the released data. The
     pkgdown check on the pull request downloads the same release
 
-The monthly metadata file (`metadata_measures_monthly`) is replaced by
-NHS Digital every month: they upload a newly dated xlsx and delete the
-old one, so the URL in `raw_metadata_config.yml` breaks each time. When
-the build fails downloading it, find the current link on the [NHS
-Talking Therapies data set reports
-page](https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-sets/improving-access-to-psychological-therapies-data-set/improving-access-to-psychological-therapies-data-set-reports),
-then update the period, URL, and cell range in
-`raw_metadata_config.yml`, recreate the raw fixture with
-`create_raw_fixture()`, and update the period in the tests and the
-source link in the `get_metadata_monthly()` docs.
+NHS Digital replaces the monthly metadata file
+(`metadata_measures_monthly`) every month. They upload an xlsx with a
+new date and delete the old one, so the URL in `raw_metadata_config.yml`
+breaks each time. When the build fails to download it, find the current
+link on the [NHS Talking Therapies data set reports
+page](https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-sets/improving-access-to-psychological-therapies-data-set/improving-access-to-psychological-therapies-data-set-reports).
+Then make these updates.
 
-Provider metadata is published the same way, see [Provider
+- Change the period, URL, and cell range in `raw_metadata_config.yml`
+- Recreate the raw fixture with `create_raw_fixture()`
+- Change the period in the tests
+- Change the source link in the `get_metadata_monthly()` docs
+
+We publish provider metadata the same way, see [Provider
 metadata](#provider-metadata).
 
 ## Provider metadata
@@ -156,12 +158,12 @@ just release metadata_providers 0.2.0 "Provider organisation metadata from ODS"
 
 ### Providers vignette
 
-`vignettes/metadata-providers.qmd` draws the providers map and table.
-Three files sit in `vignettes/assets/`.
+`vignettes/providers.qmd` draws the providers map and table. Three files
+sit in `vignettes/assets/`.
 
-- `metadata-providers.js` has the map interactions, passed to
+- `providers.js` has the map interactions, passed to
   `htmlwidgets::onRender()`
-- `metadata-providers.css` has the page styles
+- `providers.css` has the page styles
 - `nhs-england-regions.geojson` has the NHS England region boundaries
 
 The vignette reads the JavaScript and CSS into the page when it renders,
@@ -180,11 +182,11 @@ clicking a region on the map hides every provider.
 
 All in `inst/config/`:
 
-- `tidy_data_sources.yml` — version and GitHub Release URL per released
-  dataset
-- `raw_*_config.yml` — raw source archives, URLs, and periods
-- `tidy_*_config.yml` — tidy transformations (filters, derivations,
-  columns)
+- `tidy_data_sources.yml` has the version and GitHub Release URL per
+  released dataset
+- `raw_*_config.yml` has the raw source archives, URLs, and periods
+- `tidy_*_config.yml` has the tidy transformations (filters,
+  derivations, columns)
 
 After changing raw config column structure, run `just update-schemas` to
 update `inst/schemas/`.
@@ -194,15 +196,15 @@ update `inst/schemas/`.
 Internal functions in `R/dev-utils.R` (load with
 `devtools::load_all()`):
 
-- `list_archives_periods()` — all archives and available periods
-- `list_archive_files("annual_main", "2024-25")` — CSV files inside an
-  archive
-- `read_archive_file("annual_main", "2024-25", "main")` — read a
-  specific file
-- `compare_schemas("main")` — column changes across periods
-- `build_tidy_data("dataset_name")` — build combined parquet for one
+- `list_archives_periods()` lists all archives and available periods
+- `list_archive_files("annual_main", "2024-25")` lists the CSV files
+  inside an archive
+- `read_archive_file("annual_main", "2024-25", "main")` reads a specific
+  file
+- `compare_schemas("main")` shows column changes across periods
+- `build_tidy_data("dataset_name")` builds the combined parquet for one
   dataset
-- `update_region_boundaries()` — download the region boundaries for the
+- `update_region_boundaries()` downloads the region boundaries for the
   providers map
 
 ## Resources

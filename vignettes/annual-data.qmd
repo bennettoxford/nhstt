@@ -1,0 +1,130 @@
+---
+title: "Annual data"
+vignette: >
+  %\VignetteIndexEntry{Annual data}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    R.options:
+      width: 150
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(nhstt)
+library(dplyr)
+
+df_annual <- get_measures_annual()
+
+# Numbers for the text
+label_periods <- function(periods) {
+  paste(min(periods), "to", max(periods))
+}
+
+org_periods <- df_annual |>
+  distinct(org_type, reporting_period)
+
+england_only_periods <- org_periods |>
+  filter(all(org_type == "England"), .by = reporting_period) |>
+  pull(reporting_period)
+
+ccg_periods <- filter(org_periods, org_type == "CCG")$reporting_period
+sub_icb_periods <- filter(org_periods, org_type == "SubICB")$reporting_period
+```
+
+The annual data has three datasets for NHS Talking Therapies (NHS TT) in England:
+
+- `get_measures_annual()` for key measures, `r label_periods(df_annual$reporting_period)`
+- `get_proms_annual()` for patient-reported outcome measures (PROMs) by therapy type, `r label_periods(get_proms_annual()$reporting_period)`
+- `get_therapy_position_annual()` for the position of therapy types in the referral pathway, `r label_periods(get_therapy_position_annual()$reporting_period)`
+
+## Key measures
+
+The key measures include referrals, finished courses of treatment, and outcomes, with demographic and clinical breakdowns.
+See [Annual measures](annual-measures.html) for the measures and breakdowns in the latest report.
+
+```{r}
+#| label: tbl-annual-columns
+#| tbl-cap: "Columns in the annual key measures."
+#| echo: false
+tibble::tribble(
+  ~Column, ~Description,
+  "`reporting_period`", "NHS financial year (e.g., `2025-26`)",
+  "`start_date`", "Start date of the reporting period",
+  "`end_date`", "End date of the reporting period",
+  "`org_type`", "Organisation level (e.g., `England`, `Commissioning Region`, or `Provider`)",
+  "`org_code`, `org_name`", "Code and name of the organisation, `All` for England",
+  "`variable_type`", "Type of breakdown (e.g., `Age Group`), `Total` for all records",
+  "`variable_a`", "Group, `NULL` for `Total`",
+  "`variable_b`", "Sub-group, `NULL` if there is none",
+  "`measure_name`", "Measure name (e.g., `reliable_recovery`)",
+  "`measure_statistic`", "Type of value, `count` or `percentage`",
+  "`value`", "Value of the measure, `NA` if not published"
+) |>
+  knitr::kable()
+```
+
+Get the percentage of referrals that reliably recovered in England in the last three years:
+
+```{r}
+#| label: example-measures
+#| message: false
+library(nhstt)
+library(dplyr)
+
+df_annual <- get_measures_annual()
+
+df_annual |>
+  filter(
+    org_type == "England",
+    variable_type == "Total",
+    measure_name == "reliable_recovery",
+    measure_statistic == "percentage"
+  ) |>
+  slice_max(end_date, n = 3) |>
+  select(
+    reporting_period,
+    org_type,
+    variable_type,
+    variable_a,
+    variable_b,
+    measure_name,
+    measure_statistic,
+    value
+  )
+```
+
+See [Compare referrals and finished treatments by region](annual-referrals-by-region.html) for a worked example.
+
+## Patient-reported outcomes
+
+This dataset has the same columns as the key measures and adds `measure_time`:
+
+- `variable_type` is always `PROMs`
+- `variable_a` is the problem descriptor (e.g., `Depression`)
+- `variable_b` is the therapy type (e.g., `Guided Self Help (Book)`)
+- `measure_name` includes the questionnaires `phq`, `gad`, and `wsas`
+- `measure_statistic` also includes `mean`, `sd`, and `effect_size`
+- `measure_time` is the `start` or `end` of treatment for questionnaire scores
+
+## Therapy positions
+
+This dataset has the same columns as the key measures, but only covers England.
+It counts the courses of therapy for each therapy type (`variable_a`) and position in the referral pathway (`measure_name`, from `position_1` to `position_4`).
+The `variable_type` is always `therapy_type`.
+
+## Notes
+
+- For `r label_periods(england_only_periods)`, the key measures only have totals for England.
+- 2012-13 only counts referrals received in that year, so do not compare it with later years.
+- Below England level, all counts are multiples of 5 and the smallest is 5. Adding them up will not match the total for England.
+- Organisation levels change over time. Clinical commissioning groups (CCGs) are available until `r max(ccg_periods)` and sub-ICBs from `r min(sub_icb_periods)`.
+- There is no sub-ICB data for 2024-25. NHS England plans to [add it to the report](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports/2024-25).
+
+## Resources
+
+- [NHS Talking Therapies Annual Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports) with the reports and raw data for each reporting period

@@ -13,12 +13,13 @@
 #'
 #' @return Tibble with quarterly measures data in long format
 #'
+#' @source
+#' NHS England.
+#' [NHS Talking Therapies Monthly Statistics Including Employment Advisors](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors)
+#'
 #' @references
 #' NHS England.
-#' \href{https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors}{NHS Talking Therapies Monthly Statistics Including Employment Advisors}
-#'
-#' NHS England.
-#' \href{https://digital.nhs.uk/binaries/content/assets/website-assets/data-and-information/datasets/nhs-talking-therapies/nhs_talking_therapies_dq_note-260327.xlsx}{NHS Talking Therapies Data Quality Note (monthly, quarterly)}
+#' [NHS Talking Therapies Data Quality Note (monthly, quarterly)](https://digital.nhs.uk/binaries/content/assets/website-assets/data-and-information/datasets/nhs-talking-therapies/nhs_talking_therapies_dq_note-260327.xlsx)
 #'
 #' @export
 #' @examples
