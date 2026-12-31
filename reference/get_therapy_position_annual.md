@@ -1,18 +1,22 @@
 # Get position of therapy types within the referral pathways
 
 Get the number of courses of therapy by therapy type and position within
-the referral pathway. A course of therapy is a set of 2 or more attended
-treatment appointments where the same therapy type is recorded that
-occur within a referral pathway. Counts are based on referrals finishing
-a course of treatment in the year. Other low/high internsity and
-low/high employment support therapy types have been excluded from theses
-analyses.
+the referral pathway. A course of therapy is 2 or more attended
+treatment appointments in a referral pathway with the same therapy type
+recorded. Counts are based on referrals finishing a course of treatment
+in the year. Other low/high intensity and low/high employment support
+therapy types are excluded.
 
 ## Usage
 
 ``` r
 get_therapy_position_annual(periods = NULL, use_cache = TRUE, version = NULL)
 ```
+
+## Source
+
+NHS England. [NHS Talking Therapies for Anxiety and Depression Annual
+Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 
 ## Arguments
 
@@ -35,11 +39,6 @@ get_therapy_position_annual(periods = NULL, use_cache = TRUE, version = NULL)
 ## Value
 
 Tibble with key measures data in long format
-
-## References
-
-NHS England. [NHS Talking Therapies for Anxiety and Depression Annual
-Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 
 ## Examples
 

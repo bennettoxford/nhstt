@@ -12,6 +12,12 @@ provider pairs.
 get_measures_quarterly(periods = NULL, use_cache = TRUE, version = NULL)
 ```
 
+## Source
+
+NHS England. [NHS Talking Therapies Monthly Statistics Including
+Employment
+Advisors](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors)
+
 ## Arguments
 
 - periods:
@@ -36,10 +42,6 @@ get_measures_quarterly(periods = NULL, use_cache = TRUE, version = NULL)
 Tibble with quarterly measures data in long format
 
 ## References
-
-NHS England. [NHS Talking Therapies Monthly Statistics Including
-Employment
-Advisors](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors)
 
 NHS England. [NHS Talking Therapies Data Quality Note (monthly,
 quarterly)](https://digital.nhs.uk/binaries/content/assets/website-assets/data-and-information/datasets/nhs-talking-therapies/nhs_talking_therapies_dq_note-260327.xlsx)

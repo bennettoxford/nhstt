@@ -9,6 +9,11 @@ NHS Organisation Data Service (ODS).
 get_metadata_providers(use_cache = TRUE, version = NULL)
 ```
 
+## Source
+
+NHS Organisation Data Service. [ODS Data Search and
+Export](https://www.odsdatasearchandexport.nhs.uk/)
+
 ## Arguments
 
 - use_cache:

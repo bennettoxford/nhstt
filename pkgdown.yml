@@ -2,18 +2,22 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  data-description-counts: data-description-counts.html
-  how-to-measures-annual: how-to-measures-annual.html
-  how-to-measures-monthly: how-to-measures-monthly.html
-  how-to-measures-quarterly: how-to-measures-quarterly.html
-  metadata-annual: metadata-annual.html
-  metadata-monthly-core: metadata-monthly-core.html
-  metadata-monthly-ea: metadata-monthly-ea.html
-  metadata-monthly-ltc: metadata-monthly-ltc.html
-  metadata-providers-submission-history: metadata-providers-submission-history.html
-  metadata-providers: metadata-providers.html
-  metadata-quarterly: metadata-quarterly.html
-last_built: 2026-12-15T09:41Z
+  annual-data: annual-data.html
+  annual-measures: annual-measures.html
+  annual-referrals-by-region: annual-referrals-by-region.html
+  monthly-data: monthly-data.html
+  monthly-measures-core: monthly-measures-core.html
+  monthly-measures-ea: monthly-measures-ea.html
+  monthly-measures-ltc: monthly-measures-ltc.html
+  monthly-treatment-end-codes: monthly-treatment-end-codes.html
+  nhstt: nhstt.html
+  providers: providers.html
+  quarterly-data: quarterly-data.html
+  quarterly-measures: quarterly-measures.html
+  quarterly-reliable-recovery-by-age: quarterly-reliable-recovery-by-age.html
+  reporting-period-differences: reporting-period-differences.html
+  submission-history: submission-history.html
+last_built: 2026-12-31T12:30Z
 urls:
   reference: https://bennettoxford.github.io/nhstt/reference
   article: https://bennettoxford.github.io/nhstt/articles

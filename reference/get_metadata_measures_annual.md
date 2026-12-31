@@ -9,6 +9,11 @@ sheets released alongside the annual NHS Talking Therapies reports.
 get_metadata_measures_annual(periods = NULL, use_cache = TRUE, version = NULL)
 ```
 
+## Source
+
+NHS England. [NHS Talking Therapies for Anxiety and Depression Annual
+Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
+
 ## Arguments
 
 - periods:
@@ -30,11 +35,6 @@ get_metadata_measures_annual(periods = NULL, use_cache = TRUE, version = NULL)
 ## Value
 
 Tibble containing metadata rows for each annual measure field
-
-## References
-
-NHS England. [NHS Talking Therapies for Anxiety and Depression Annual
-Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 
 ## Examples
 

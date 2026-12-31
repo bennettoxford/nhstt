@@ -1,13 +1,19 @@
-# Get annual Patient Reported Outcome measures (PROMs)
+# Get annual patient-reported outcome measures (PROMs)
 
-Get annual Patient Reported Outcome Measures (PROMs) mean and SD broken
-down by therapy type, problem descriptor, and providers.
+Get the mean and standard deviation (SD) of annual patient-reported
+outcome measures, broken down by therapy type, problem descriptor, and
+provider.
 
 ## Usage
 
 ``` r
 get_proms_annual(periods = NULL, use_cache = TRUE, version = NULL)
 ```
+
+## Source
+
+NHS England. [NHS Talking Therapies for Anxiety and Depression Annual
+Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 
 ## Arguments
 
@@ -30,11 +36,6 @@ get_proms_annual(periods = NULL, use_cache = TRUE, version = NULL)
 ## Value
 
 Tibble with key measures data in long format
-
-## References
-
-NHS England. [NHS Talking Therapies for Anxiety and Depression Annual
-Reports](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-for-anxiety-and-depression-annual-reports)
 
 ## Examples
 
